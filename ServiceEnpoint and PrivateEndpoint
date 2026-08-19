@@ -1,0 +1,26 @@
+Noted : Service Endpoint and private Endpoint is only for the Azure Paas Servcies
+
+When you use Azure Paas services such as Azure storage , Azure Active directory , Azure App Services ,Azure cosmos or SQL Managing instance , etc in azure 
+so we can connect to the services in three ways
+1- Over the internet which is the default way , so any traffic to the Paas services it can directly flow over the internet and it can connect to the service which is
+not the secure way because it flowing over the internet
+
+2- Service Endpoint : You can connect to the paas services using microsoft backbone network instead of flowing over the internet so it will not expose to internet .
+however it will still use the public ip address to reach the services
+
+3- Private Endpoint : Most secure and recommed one is the private endpoint so azure private connect to the paas services using private ip address of your subnet and v net .
+How It works?
+It will deploy the nic in you subcription with in your subnet based on your ip address choice from ther it will  create private link back by the Paas services
+so when you wanted to access any azure storage or SQL managed engine or any PAAS services you are directly connected to the private IP address of your subnet 
+so when to use service endpoint and when to use private endpoint this is the big debate .basically services which are not available with private endpoint there we can go with 
+service endpoint for example microsoft azure active driectory so for that you do not have private endpoint you have to configure it with service endpoint 
+
+IN leyman terms
+
+1- we used private endpoint for the some of the PAAS services to connect it privately that paas servcie will get one ip from the vnet and subnet and we map that ip with
+private link and then our azure resouces can access that private link 
+
+for example : Azure app services is our PAAS service if our VM want to connect it privately without infroming anyone then we can connect it using private endpoint 
+
+2- Service ENdpoint : We use service endpoint when we want specific resouces from specific subnet should access the Azure app service (PAAS Service) .
+It will communicate securely in Azure backbone but the entrypoint is still public every one can see it 
